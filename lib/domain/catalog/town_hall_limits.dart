@@ -28,6 +28,9 @@ class TownHallLimits {
       if (of(n, townHall) != null) n,
   ];
 
+  /// Group label (Defense, Trap, Army, Resource, Wall, Core, Hero).
+  static String typeOf(String item) => _types[item] ?? 'Other';
+
   /// Highest max level of [item] across all Town Halls.
   static int? overallMaxLevel(String item) => of(item, maxTownHall)?.maxLevel;
 
@@ -1092,5 +1095,61 @@ class TownHallLimits {
       (1, 20),
       (1, 25),
     ],
+  };
+
+  static const Map<String, String> _types = {
+    'Cannon': 'Defense',
+    'Archer Tower': 'Defense',
+    'Wizard Tower': 'Defense',
+    'Air Defense': 'Defense',
+    'Mortar': 'Defense',
+    'Hidden Tesla': 'Defense',
+    'X-Bow': 'Defense',
+    'Inferno Tower': 'Defense',
+    'Air Sweeper': 'Defense',
+    'Eagle Artillery': 'Defense',
+    'Bomb Tower': 'Defense',
+    'Scattershot': 'Defense',
+    'Spell Tower': 'Defense',
+    'Monolith': 'Defense',
+    'Multi-Gear Tower': 'Defense',
+    'Multi-Archer Tower': 'Defense',
+    'Ricochet Cannon': 'Defense',
+    'Revenge Tower': 'Defense',
+    'Firespitter': 'Defense',
+    'Super Wizard Tower': 'Defense',
+    'Bomb': 'Trap',
+    'Spring Trap': 'Trap',
+    'Air Bomb': 'Trap',
+    'Giant Bomb': 'Trap',
+    'Seeking Air Mine': 'Trap',
+    'Skeleton Trap': 'Trap',
+    'Tornado Trap': 'Trap',
+    'Giga Bomb': 'Trap',
+    'Army Camp': 'Army',
+    'Barracks': 'Army',
+    'Laboratory': 'Army',
+    'Clan Castle': 'Army',
+    'Spell Factory': 'Army',
+    'Dark Barracks': 'Army',
+    'Dark Spell Factory': 'Army',
+    'Workshop': 'Army',
+    'Pet House': 'Army',
+    'Blacksmith': 'Army',
+    'Hero Hall': 'Army',
+    'Elixir Collector': 'Resource',
+    'Gold Mine': 'Resource',
+    'Elixir Storage': 'Resource',
+    'Gold Storage': 'Resource',
+    'Dark Elixir Drill': 'Resource',
+    'Dark Elixir Storage': 'Resource',
+    'Wall': 'Wall',
+    'Town Hall': 'Core',
+    'Barbarian King': 'Hero',
+    'Archer Queen': 'Hero',
+    'Minion Prince': 'Hero',
+    'Grand Warden': 'Hero',
+    'Royal Champion': 'Hero',
+    'Dragon Duke': 'Hero',
   };
 }

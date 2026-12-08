@@ -4,6 +4,24 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-12-08
+
+### Added
+- **Pending for Town Hall screen**: Levels → checklist icon lists items not built yet and items below max level for the village's Town Hall, grouped by type, with upgrade steps left.
+- **Per-Town-Hall limits table** (TH1–TH18): copies allowed and max level for defences, traps, army and resource buildings, walls and heroes.
+- **"How many at this level" field** when recording a level, so e.g. 5 Archer Towers or 200 Walls can be entered at once.
+- New catalogue items: Multi-Gear Tower, Firespitter, Revenge Tower, Super Wizard Tower, Giga Bomb.
+
+### Changed
+- Catalogue max levels refreshed to Town Hall 18 values (e.g. Mortar 18, Air Defense 16, Barracks 19, Wall 19, heroes up to 110).
+- Importing a village treats timers that already finished as one level higher.
+- Completing an upgrade now moves a single building between levels instead of changing the whole group.
+
+### Fixed
+- Re-importing a village (Merge) no longer fails with a UNIQUE constraint error or leaves stale levels behind.
+- Two identical buildings upgrading at the same time both import as active timers.
+- Adding or editing a level for an item you own several of no longer overwrites another level's row.
+
 ## [0.9.0] - 2026-11-01
 
 ### Added

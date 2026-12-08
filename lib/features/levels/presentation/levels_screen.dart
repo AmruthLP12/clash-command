@@ -9,6 +9,7 @@ import 'package:clash_command/domain/models/upgrade_category.dart';
 import 'package:clash_command/domain/models/village.dart';
 import 'package:clash_command/domain/models/village_item_level.dart';
 import 'package:clash_command/features/levels/presentation/add_level_sheet.dart';
+import 'package:clash_command/features/levels/presentation/pending_screen.dart';
 import 'package:clash_command/features/villages/application/villages_notifier.dart';
 
 class LevelsScreen extends ConsumerStatefulWidget {
@@ -114,6 +115,17 @@ class _LevelsScreenState extends ConsumerState<LevelsScreen> {
                     onPressed: widget.onHome,
                   )
                 : null,
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.checklist_rtl),
+                tooltip: 'Pending for this Town Hall',
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PendingScreen(village: selectedVillage),
+                  ),
+                ),
+              ),
+            ],
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
