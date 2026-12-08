@@ -56,8 +56,7 @@ Clash Command is an Android-first, offline-first Flutter application designed to
 ├── docs/                    # Architecture guides, release workflow, and technical docs
 │   ├── releases.md          # Versioning strategy, APK build, and release checklist
 │   ├── architecture.md      # Full architecture specification
-│   ├── prod.md              # Production specifications & data model
-│   └── agent.md             # Development agent instructions
+│   └── prod.md              # Production specifications & data model
 ├── lib/                     # Flutter application source code
 │   ├── core/                # Colors, themes, and shared utilities
 │   ├── database/            # Drift SQLite database, tables, and DAOs

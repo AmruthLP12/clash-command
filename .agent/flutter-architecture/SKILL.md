@@ -5,7 +5,7 @@ and app structure.
 
 ## Required process
 
-1.  Read `architecture.md` and `essential-architecture.md`.
+1.  Read `architecture.md`.
 2.  Inspect existing code and current package versions.
 3.  Keep presentation, domain, data, and platform concerns separated.
 4.  Add only the files and abstractions needed for the feature.
