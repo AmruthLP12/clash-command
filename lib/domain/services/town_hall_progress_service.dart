@@ -1,3 +1,4 @@
+import '../catalog/builder_hall_limits.dart';
 import '../catalog/town_hall_limits.dart';
 import '../models/upgrade_category.dart';
 import '../models/village_item_level.dart';
@@ -55,16 +56,45 @@ class TownHallProgressService {
   static TownHallProgress compute(
     int townHall,
     Iterable<VillageItemLevel> levels,
+  ) => _compute(
+    townHall,
+    levels,
+    UpgradeCategory.homeBuilder,
+    TownHallLimits.itemsAt,
+    TownHallLimits.of,
+    TownHallLimits.typeOf,
+  );
+
+  /// Same as [compute] for the Builder Base at [builderHall].
+  static TownHallProgress computeBuilderBase(
+    int builderHall,
+    Iterable<VillageItemLevel> levels,
+  ) => _compute(
+    builderHall,
+    levels,
+    UpgradeCategory.builderBaseBuilder,
+    BuilderHallLimits.itemsAt,
+    BuilderHallLimits.of,
+    BuilderHallLimits.typeOf,
+  );
+
+  static TownHallProgress _compute(
+    int hall,
+    Iterable<VillageItemLevel> levels,
+    UpgradeCategory category,
+    List<String> Function(int) itemsAt,
+    TownHallLimit? Function(String, int) limitOf,
+    String Function(String) typeOf,
   ) {
     final byName = <String, List<VillageItemLevel>>{};
     for (final l in levels) {
-      if (l.category.primaryCategory != UpgradeCategory.homeBuilder) continue;
+      if (l.category.primaryCategory != category) continue;
       byName.putIfAbsent(l.itemName.trim().toLowerCase(), () => []).add(l);
     }
 
     final out = <PendingItem>[];
-    for (final name in TownHallLimits.itemsAt(townHall)) {
-      final limit = TownHallLimits.of(name, townHall)!;
+    for (final name in itemsAt(hall)) {
+      final limit = limitOf(name, hall)!;
       final rows = byName[name.toLowerCase()] ?? const [];
       var built = 0;
       var below = 0;
@@ -84,7 +114,7 @@ class TownHallProgressService {
       out.add(
         PendingItem(
           name: name,
-          type: TownHallLimits.typeOf(name),
+          type: typeOf(name),
           allowed: limit.count,
           built: built,
           maxLevel: limit.maxLevel,

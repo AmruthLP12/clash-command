@@ -1187,7 +1187,7 @@ class CocDataIdCatalog {
     ),
     1000069: const CocItemMapping(
       dataId: 1000069,
-      name: 'Wall',
+      name: 'Walls',
       category: UpgradeCategory.builderBaseBuilder,
       itemType: LevelItemType.defences,
       realm: VillageRealm.builderBase,
@@ -1216,7 +1216,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.builderBaseBuilder,
       itemType: LevelItemType.defences,
       realm: VillageRealm.builderBase,
-      maxLevel: 6,
+      maxLevel: 5,
     ),
     1000073: const CocItemMapping(
       dataId: 1000073,

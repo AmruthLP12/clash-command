@@ -1,3 +1,4 @@
+import 'package:clash_command/domain/catalog/builder_hall_limits.dart';
 import 'package:clash_command/domain/catalog/town_hall_limits.dart';
 import 'package:clash_command/domain/catalog/upgrade_catalog.dart';
 import 'package:clash_command/domain/models/upgrade_category.dart';
@@ -17,6 +18,17 @@ void main() {
     for (final item in UpgradeCatalog.builtInItems) {
       if (item.category != UpgradeCategory.homeBuilder) continue;
       final max = TownHallLimits.overallMaxLevel(item.name);
+      if (max == null) continue;
+      expect(item.maxLevel, max, reason: item.name);
+    }
+  });
+
+  test('builder base table matches catalogue max levels', () {
+    expect(BuilderHallLimits.of('Roaster', 5), isNull);
+    expect(BuilderHallLimits.of('Walls', 10)!.count, 180);
+    for (final item in UpgradeCatalog.builtInItems) {
+      if (item.category != UpgradeCategory.builderBaseBuilder) continue;
+      final max = BuilderHallLimits.overallMaxLevel(item.name);
       if (max == null) continue;
       expect(item.maxLevel, max, reason: item.name);
     }

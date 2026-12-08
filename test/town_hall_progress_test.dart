@@ -41,4 +41,22 @@ void main() {
     expect(wall.missing, 100);
     expect(wall.levelsToGo, 100 * 5);
   });
+
+  test('builder base counts only builder base rows', () {
+    final bbRow = VillageItemLevel(
+      id: 'bb',
+      villageId: 'v',
+      category: UpgradeCategory.builderBaseBuilder,
+      itemName: 'Double Cannon',
+      currentLevel: 10,
+      quantity: 3,
+      updatedAtUtc: t,
+    );
+    final p = TownHallProgressService.computeBuilderBase(10, [
+      bbRow,
+      row('Double Cannon', 1, 5), // home row must be ignored
+    ]);
+    expect(p.items.any((i) => i.name == 'Double Cannon'), false);
+    expect(p.items.any((i) => i.name == 'Roaster'), true);
+  });
 }

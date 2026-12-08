@@ -19,7 +19,7 @@ Clash Command is an Android-first, offline-first Flutter application designed to
 
 - **Clash of Clans JSON Import**: 100% offline import of official Clash of Clans export JSON via document picker or paste. Recognizes buildings, traps, units, siege machines, heroes, spells, pets, equipment, and Builder Base data. Maps 150+ game IDs, preserves quantities across levels (e.g. walls), schedules future timers as active upgrades, flags expired timers, and provides Merge vs Replace modes with duplicate snapshot detection.
 - **Complete Application Backup & Restore**: Portable `.clashcommandbackup` archive containing versioned manifest, SQLite database, and user preferences. Pre-restore validation, automatic safety backup creation before destructive restore, atomic transactions, and automatic notification reconciliation.
-- **Pending for Town Hall**: Checklist screen (Levels → checklist icon) showing, for the village's Town Hall, which buildings are not built yet and which are below max level, grouped by type with upgrade steps left. Built on a built-in TH1–TH18 table of item counts and max levels.
+- **Pending for Town Hall & Builder Hall**: Checklist screen (Levels → checklist icon) with Home and Builder Base tabs showing, for the village's Town Hall / Builder Hall, which buildings are not built yet and which are below max level, grouped by type with upgrade steps left. Built on built-in TH1–TH18 and BH1–BH10 tables of item counts and max levels.
 - **Multi-Village Management**: Profile-first opening screen with quick village switching, inline profile editing, and bottom-right floating action button. Configure Town Hall levels, Builder Hall levels, notes, and builder capacities (1–6 builders).
 - **Light & Dark Theme Modes**: Material 3 dark (default) and light themes with system default option, immediate reactive switching, and dynamic color palettes.
 - **Relative Completion Dates**: Live countdowns and friendly completion targets (`Today, 8:45 PM`, `Tomorrow, 10:30 AM`, or localized calendar dates for later days).
@@ -67,7 +67,7 @@ Clash Command is an Android-first, offline-first Flutter application designed to
 ├── test/                    # Unit, DAO, service, and widget test suite
 ├── CHANGELOG.md             # Version history adhering to Keep a Changelog
 ├── Makefile                 # Convenient build and run targets
-└── pubspec.yaml             # Dependencies and app metadata (v0.10.0+2)
+└── pubspec.yaml             # Dependencies and app metadata (v0.11.0+3)
 ```
 
 ---
