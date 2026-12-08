@@ -4,6 +4,15 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.1] - 2026-12-08
+
+### Added
+- **Squad Barracks** (new Town Hall 19 update building, unlocks at TH8, 12 levels) added to the building catalog. Its per-Town-Hall level caps and JSON export id are not yet verified, so it is not in the pending checklist or auto-import yet.
+
+### Fixed
+- **Restore**: the file picker no longer filters by `.clashcommandbackup` (Android has no MIME type for it, so the file could not be selected). Any file can be picked and is validated by content.
+- **Backup**: save errors are now shown instead of silently ignored, and a 0-byte file written to a local path is rewritten with the backup data.
+
 ## [0.14.0] - 2026-12-08
 
 ### Added

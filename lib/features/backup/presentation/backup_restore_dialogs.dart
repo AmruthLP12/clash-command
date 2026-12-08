@@ -108,10 +108,9 @@ class BackupRestoreDialogs {
     WidgetRef ref,
   ) async {
     try {
-      final file = await FilePicker.pickFile(
-        type: FileType.custom,
-        allowedExtensions: ['clashcommandbackup', 'zip'],
-      );
+      // Android has no MIME type for .clashcommandbackup, so a custom-extension
+      // filter greys the file out. Pick any file and validate the content.
+      final file = await FilePicker.pickFile(type: FileType.any);
 
       if (file == null) return;
 

@@ -152,16 +152,17 @@ class BackupService {
 
     // Allow user to select destination file path via document picker
     String? outputPath;
-    try {
-      final uri = await FilePicker.saveFile(
-        dialogTitle: 'Save Clash Command Backup',
-        fileName: fileName,
-        bytes: bytes,
-      );
-      if (uri != null) {
-        outputPath = uri.isScheme('file') ? uri.toFilePath() : uri.path;
+    final uri = await FilePicker.saveFile(
+      dialogTitle: 'Save Clash Command Backup',
+      fileName: fileName,
+      bytes: bytes,
+    );
+    if (uri != null) {
+      outputPath = uri.isScheme('file') ? uri.toFilePath() : uri.path;
+      if (uri.isScheme('file') && File(outputPath).lengthSync() == 0) {
+        await File(outputPath).writeAsBytes(bytes, flush: true);
       }
-    } catch (_) {}
+    }
 
     // Fallback if saveFile returns null or is unsupported: save to app documents / backups
     if (outputPath == null) {

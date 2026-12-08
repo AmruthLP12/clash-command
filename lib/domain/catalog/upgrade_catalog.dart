@@ -302,6 +302,13 @@ class UpgradeCatalog {
       maxLevel: 5,
     ),
     UpgradeCatalogItem(
+      name: 'Squad Barracks',
+      category: UpgradeCategory.homeBuilder,
+      type: 'Army',
+      minTownHall: 8,
+      maxLevel: 12,
+    ),
+    UpgradeCatalogItem(
       name: 'Multi-Gear Tower',
       category: UpgradeCategory.homeBuilder,
       type: 'Defense',
