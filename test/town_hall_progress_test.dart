@@ -59,4 +59,21 @@ void main() {
     expect(p.items.any((i) => i.name == 'Double Cannon'), false);
     expect(p.items.any((i) => i.name == 'Roaster'), true);
   });
+
+  test('builder base troops are checked against the Builder Hall cap', () {
+    final troop = VillageItemLevel(
+      id: 'rb',
+      villageId: 'v',
+      category: UpgradeCategory.builderBaseStarLab,
+      itemName: 'Raged Barbarian',
+      currentLevel: 12,
+      updatedAtUtc: t,
+    );
+    final p = TownHallProgressService.computeBuilderBase(7, [troop]);
+    final rb = p.items.firstWhere((i) => i.name == 'Raged Barbarian');
+    expect(rb.maxLevel, 14);
+    expect(rb.levelsToGo, 2);
+    // Electrofire Wizard is not available before BH10.
+    expect(p.items.any((i) => i.name == 'Electrofire Wizard'), false);
+  });
 }

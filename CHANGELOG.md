@@ -4,6 +4,14 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-08
+
+### Added
+- **Builder Base troops in the Pending screen**: the 12 Star Laboratory troops are checked against the Builder Hall cap (2 × Builder Hall from the level each troop unlocks; Battle Machine / Copter already covered).
+
+### Changed
+- Imported Builder Base troop "Super P.E.K.K.A" is now named "Power P.E.K.K.A" to match the catalogue.
+
 ## [0.11.0] - 2026-12-08
 
 ### Added

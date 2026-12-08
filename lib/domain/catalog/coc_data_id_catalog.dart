@@ -1340,7 +1340,7 @@ class CocDataIdCatalog {
     ),
     4000039: const CocItemMapping(
       dataId: 4000039,
-      name: 'Super P.E.K.K.A',
+      name: 'Power P.E.K.K.A',
       category: UpgradeCategory.builderBaseStarLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.builderBase,

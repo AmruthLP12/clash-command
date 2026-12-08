@@ -59,7 +59,7 @@ class TownHallProgressService {
   ) => _compute(
     townHall,
     levels,
-    UpgradeCategory.homeBuilder,
+    const {UpgradeCategory.homeBuilder},
     TownHallLimits.itemsAt,
     TownHallLimits.of,
     TownHallLimits.typeOf,
@@ -72,7 +72,10 @@ class TownHallProgressService {
   ) => _compute(
     builderHall,
     levels,
-    UpgradeCategory.builderBaseBuilder,
+    const {
+      UpgradeCategory.builderBaseBuilder,
+      UpgradeCategory.builderBaseStarLab,
+    },
     BuilderHallLimits.itemsAt,
     BuilderHallLimits.of,
     BuilderHallLimits.typeOf,
@@ -81,14 +84,14 @@ class TownHallProgressService {
   static TownHallProgress _compute(
     int hall,
     Iterable<VillageItemLevel> levels,
-    UpgradeCategory category,
+    Set<UpgradeCategory> categories,
     List<String> Function(int) itemsAt,
     TownHallLimit? Function(String, int) limitOf,
     String Function(String) typeOf,
   ) {
     final byName = <String, List<VillageItemLevel>>{};
     for (final l in levels) {
-      if (l.category.primaryCategory != category) continue;
+      if (!categories.contains(l.category.primaryCategory)) continue;
       byName.putIfAbsent(l.itemName.trim().toLowerCase(), () => []).add(l);
     }
 

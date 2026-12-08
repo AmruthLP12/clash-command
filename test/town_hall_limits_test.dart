@@ -27,7 +27,10 @@ void main() {
     expect(BuilderHallLimits.of('Roaster', 5), isNull);
     expect(BuilderHallLimits.of('Walls', 10)!.count, 180);
     for (final item in UpgradeCatalog.builtInItems) {
-      if (item.category != UpgradeCategory.builderBaseBuilder) continue;
+      if (item.category != UpgradeCategory.builderBaseBuilder &&
+          item.category != UpgradeCategory.builderBaseStarLab) {
+        continue;
+      }
       final max = BuilderHallLimits.overallMaxLevel(item.name);
       if (max == null) continue;
       expect(item.maxLevel, max, reason: item.name);
