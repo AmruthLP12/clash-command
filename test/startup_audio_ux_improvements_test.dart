@@ -19,48 +19,48 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('TH17 Hero Max Levels & Catalogue Data', () {
-    test('Hero max levels match TH17 release caps', () {
+    test('Hero max levels match TH18 release caps', () {
       final bk = UpgradeCatalog.find(
         'Barbarian King',
         UpgradeCategory.homeBuilder,
       );
       expect(bk, isNotNull);
-      expect(bk!.maxLevel, 100);
+      expect(bk!.maxLevel, 110);
 
       final aq = UpgradeCatalog.find(
         'Archer Queen',
         UpgradeCategory.homeBuilder,
       );
       expect(aq, isNotNull);
-      expect(aq!.maxLevel, 100);
+      expect(aq!.maxLevel, 110);
 
       final gw = UpgradeCatalog.find(
         'Grand Warden',
         UpgradeCategory.homeBuilder,
       );
       expect(gw, isNotNull);
-      expect(gw!.maxLevel, 75);
+      expect(gw!.maxLevel, 85);
 
       final rc = UpgradeCatalog.find(
         'Royal Champion',
         UpgradeCategory.homeBuilder,
       );
       expect(rc, isNotNull);
-      expect(rc!.maxLevel, 50);
+      expect(rc!.maxLevel, 55);
 
       final mp = UpgradeCatalog.find(
         'Minion Prince',
         UpgradeCategory.homeBuilder,
       );
       expect(mp, isNotNull);
-      expect(mp!.maxLevel, 90);
+      expect(mp!.maxLevel, 95);
 
       final dd = UpgradeCatalog.find(
         'Dragon Duke',
         UpgradeCategory.homeBuilder,
       );
       expect(dd, isNotNull);
-      expect(dd!.maxLevel, 20);
+      expect(dd!.maxLevel, 25);
       expect(dd.minTownHall, 17);
 
       final bm = UpgradeCatalog.find(
