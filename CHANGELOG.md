@@ -4,6 +4,15 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.1] - 2026-12-08
+
+### Fixed
+- **JSON import read the wrong items**: most numeric data ids were wrong (e.g. `1000000` was treated as Town Hall but is the Army Camp, so a TH14 village imported as TH11; `1000009` is the Archer Tower, `1000021` the X-Bow, `1000027` the Inferno Tower). The id table was rebuilt from a community mapping and checked against a real export; Home Village buildings, traps, troops, spells, siege machines, heroes, pets and all Builder Base buildings, traps, heroes and troops now map correctly.
+- Hero ids corrected (Royal Champion `28000004`, Minion Prince `28000006`, Dragon Duke `28000007`).
+- Equipment (`90000000` series) is still reported as unmapped on import.
+
+**Note**: villages imported with an older version contain wrongly named items. Re-import with **Replace** mode.
+
 ## [0.13.0] - 2026-12-08
 
 ### Added

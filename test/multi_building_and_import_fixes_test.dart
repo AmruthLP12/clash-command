@@ -62,9 +62,9 @@ void main() {
     'tag': '#ABC',
     'timestamp': 1793538499,
     'buildings': [
-      {'data': 1000005, 'lvl': 18, 'cnt': 3},
-      {'data': 1000005, 'lvl': 17, 'cnt': 1, 'timer': 90000},
-      {'data': 1000005, 'lvl': 17, 'cnt': 1, 'timer': 80000},
+      {'data': 1000009, 'lvl': 18, 'cnt': 3},
+      {'data': 1000009, 'lvl': 17, 'cnt': 1, 'timer': 90000},
+      {'data': 1000009, 'lvl': 17, 'cnt': 1, 'timer': 80000},
     ],
   };
   final ref = DateTime.utc(2026, 11, 1);
@@ -105,7 +105,7 @@ void main() {
       'tag': '#A',
       'timestamp': 1793538499,
       'buildings': [
-        {'data': 1000005, 'lvl': 17, 'timer': 10},
+        {'data': 1000009, 'lvl': 17, 'timer': 10},
       ],
     }, referenceNow: DateTime.utc(2026, 11, 3));
     expect(p.homeLevels.single.level, 18);

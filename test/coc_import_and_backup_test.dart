@@ -30,13 +30,13 @@ void main() {
 
   group('CocDataIdCatalog Tests', () {
     test('resolves core Town Hall, buildings, and defenses', () {
-      final townHall = CocDataIdCatalog.lookup(1000000);
+      final townHall = CocDataIdCatalog.lookup(1000001);
       expect(townHall, isNotNull);
       expect(townHall!.name, 'Town Hall');
       expect(townHall.category, UpgradeCategory.homeBuilder);
       expect(townHall.itemType, LevelItemType.buildings);
 
-      final eagle = CocDataIdCatalog.lookup(1000019);
+      final eagle = CocDataIdCatalog.lookup(1000031);
       expect(eagle, isNotNull);
       expect(eagle!.name, 'Eagle Artillery');
       expect(eagle.itemType, LevelItemType.defences);
@@ -47,51 +47,44 @@ void main() {
       expect(wall.itemType, LevelItemType.defences);
     });
 
-    test(
-      'resolves troops, siege machines, spells, heroes, pets, and equipment',
-      () {
-        final barb = CocDataIdCatalog.lookup(4000000);
-        expect(barb, isNotNull);
-        expect(barb!.name, 'Barbarian');
-        expect(barb.category, UpgradeCategory.homeLab);
-        expect(barb.itemType, LevelItemType.troops);
+    test('resolves troops, siege machines, spells, heroes and pets', () {
+      final barb = CocDataIdCatalog.lookup(4000000);
+      expect(barb, isNotNull);
+      expect(barb!.name, 'Barbarian');
+      expect(barb.category, UpgradeCategory.homeLab);
+      expect(barb.itemType, LevelItemType.troops);
 
-        final logLauncher = CocDataIdCatalog.lookup(4000055);
-        expect(logLauncher, isNotNull);
-        expect(logLauncher!.name, 'Log Launcher');
-        expect(logLauncher.itemType, LevelItemType.siegeMachines);
+      final logLauncher = CocDataIdCatalog.lookup(4000087);
+      expect(logLauncher, isNotNull);
+      expect(logLauncher!.name, 'Log Launcher');
+      expect(logLauncher.itemType, LevelItemType.siegeMachines);
 
-        final king = CocDataIdCatalog.lookup(28000000);
-        expect(king, isNotNull);
-        expect(king!.name, 'Barbarian King');
-        expect(king.category, UpgradeCategory.homeBuilder);
-        expect(king.itemType, LevelItemType.heroes);
+      final king = CocDataIdCatalog.lookup(28000000);
+      expect(king, isNotNull);
+      expect(king!.name, 'Barbarian King');
+      expect(king.category, UpgradeCategory.homeBuilder);
+      expect(king.itemType, LevelItemType.heroes);
 
-        final lassi = CocDataIdCatalog.lookup(73000000);
-        expect(lassi, isNotNull);
-        expect(lassi!.name, 'L.A.S.S.I');
-        expect(lassi.category, UpgradeCategory.homeBuilder);
-        expect(lassi.itemType, LevelItemType.heroPets);
-
-        final giantGauntlet = CocDataIdCatalog.lookup(88000008);
-        expect(giantGauntlet, isNotNull);
-        expect(giantGauntlet!.name, 'Giant Gauntlet');
-      },
-    );
+      final lassi = CocDataIdCatalog.lookup(73000000);
+      expect(lassi, isNotNull);
+      expect(lassi!.name, 'L.A.S.S.I');
+      expect(lassi.category, UpgradeCategory.homeBuilder);
+      expect(lassi.itemType, LevelItemType.heroPets);
+    });
 
     test('resolves builder base buildings, traps, troops, and heroes', () {
-      final bh = CocDataIdCatalog.lookup(1000050);
+      final bh = CocDataIdCatalog.lookup(1000034);
       expect(bh, isNotNull);
       expect(bh!.name, 'Builder Hall');
       expect(bh.category, UpgradeCategory.builderBaseBuilder);
 
-      final bbBarb = CocDataIdCatalog.lookup(4000030);
+      final bbBarb = CocDataIdCatalog.lookup(4000031);
       expect(bbBarb, isNotNull);
       expect(bbBarb!.name, 'Raged Barbarian');
       expect(bbBarb.category, UpgradeCategory.builderBaseStarLab);
       expect(bbBarb.itemType, LevelItemType.troops);
 
-      final battleMachine = CocDataIdCatalog.lookup(28000010);
+      final battleMachine = CocDataIdCatalog.lookup(28000003);
       expect(battleMachine, isNotNull);
       expect(battleMachine!.name, 'Battle Machine');
       expect(battleMachine.category, UpgradeCategory.builderBaseBuilder);
@@ -132,15 +125,15 @@ void main() {
         'tag': '#9LGQRQRV0',
         'timestamp': snapshotTimestampSeconds,
         'buildings': [
-          {'data': 1000000, 'lvl': 16}, // Town Hall 16
+          {'data': 1000001, 'lvl': 16}, // Town Hall 16
           // Active timer: 2 hours from snapshot (1 hour in the future relative to testNow)
           {
-            'data': 1000005,
+            'data': 1000009,
             'lvl': 12,
             'timer': 7200,
           }, // Archer Tower lvl 12 -> 13
           // Expired timer: 30 minutes from snapshot (finished 30 minutes ago relative to testNow)
-          {'data': 1000004, 'lvl': 11, 'timer': 1800}, // Cannon lvl 11
+          {'data': 1000008, 'lvl': 11, 'timer': 1800}, // Cannon lvl 11
           // Walls with different levels: 40 level 13, 260 level 14
           {'data': 1000010, 'lvl': 13, 'cnt': 40},
           {'data': 1000010, 'lvl': 14, 'cnt': 260},
@@ -148,7 +141,7 @@ void main() {
           {'data': 99999999, 'lvl': 5},
         ],
         'traps': [
-          {'data': 1200000, 'lvl': 10}, // Bomb
+          {'data': 12000000, 'lvl': 10}, // Bomb
         ],
         'units': [
           {'data': 4000000, 'lvl': 11}, // Barbarian
@@ -165,20 +158,17 @@ void main() {
         'pets': [
           {'data': 73000000, 'lvl': 9}, // L.A.S.S.I
         ],
-        'equipment': [
-          {'data': 88000008, 'lvl': 17}, // Giant Gauntlet
-        ],
         'buildings2': [
-          {'data': 1000050, 'lvl': 10}, // Builder Hall 10
+          {'data': 1000034, 'lvl': 10}, // Builder Hall 10
         ],
         'traps2': [
-          {'data': 1200051, 'lvl': 8}, // Push Trap
+          {'data': 12000011, 'lvl': 8}, // Push Trap
         ],
         'units2': [
-          {'data': 4000030, 'lvl': 19}, // Raged Barbarian
+          {'data': 4000031, 'lvl': 19}, // Raged Barbarian
         ],
         'heroes2': [
-          {'data': 28000010, 'lvl': 34}, // Battle Machine
+          {'data': 28000003, 'lvl': 34}, // Battle Machine
         ],
         'helpers': [
           // Helpers have helper timers which MUST be ignored for active upgrades
@@ -256,12 +246,12 @@ void main() {
         'timestamp': snapshotTimestampSeconds,
         'buildings': [
           {
-            'data': 1000000,
+            'data': 1000001,
             'lvl': 16,
             'types': [
               {
                 'modules': [
-                  {'data': 1000005, 'lvl': 10},
+                  {'data': 1000009, 'lvl': 10},
                 ],
               },
             ],
