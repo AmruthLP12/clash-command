@@ -675,6 +675,15 @@ class _AddPlannerSheetState extends ConsumerState<AddPlannerSheet> {
               onTap: () => _onCategoryChanged(UpgradeCategory.homeLab),
             ),
           ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: _CategoryPill(
+              icon: Icons.pets_outlined,
+              label: 'Pet House',
+              isSelected: _category == UpgradeCategory.homePetHouse,
+              onTap: () => _onCategoryChanged(UpgradeCategory.homePetHouse),
+            ),
+          ),
         ],
       );
     } else {

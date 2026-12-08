@@ -244,7 +244,7 @@ class _UpgradeCardState extends ConsumerState<UpgradeCard> {
 
               // Countdown + completion time
               ConstrainedBox(
-                constraints: const BoxConstraints(minWidth: 80, maxWidth: 130),
+                constraints: const BoxConstraints(minWidth: 80, maxWidth: 160),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisSize: MainAxisSize.min,
@@ -272,7 +272,8 @@ class _UpgradeCardState extends ConsumerState<UpgradeCard> {
                         timeFormat: displayPrefs.timeFormat,
                         prefix: 'Finishes ',
                       ),
-                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.right,
+                      softWrap: true,
                       style: TextStyle(
                         fontSize: 11,
                         color: AppColors.textMuted,
@@ -441,6 +442,8 @@ class _UpgradeCardState extends ConsumerState<UpgradeCard> {
         return AppColors.accent;
       case UpgradeCategory.homeLab:
         return Colors.blueAccent;
+      case UpgradeCategory.homePetHouse:
+        return Colors.purpleAccent;
       case UpgradeCategory.builderBaseBuilder:
         return Colors.deepOrangeAccent;
       case UpgradeCategory.builderBaseStarLab:

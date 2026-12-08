@@ -560,10 +560,10 @@ void main() {
           LevelItemType.defences,
           LevelItemType.traps,
           LevelItemType.heroes,
-          LevelItemType.heroPets,
           LevelItemType.other,
         ]),
       );
+      expect(homeBuilderTypes.contains(LevelItemType.heroPets), isFalse);
       expect(homeBuilderTypes.contains(LevelItemType.troops), isFalse);
       expect(homeBuilderTypes.contains(LevelItemType.spells), isFalse);
 
@@ -581,6 +581,10 @@ void main() {
       );
       expect(homeLabTypes.contains(LevelItemType.defences), isFalse);
       expect(homeLabTypes.contains(LevelItemType.heroPets), isFalse);
+      expect(
+        LevelItemType.typesForCategory(UpgradeCategory.homePetHouse),
+        contains(LevelItemType.heroPets),
+      );
 
       final bbBuilderTypes = LevelItemType.typesForCategory(
         UpgradeCategory.builderBaseBuilder,
@@ -612,10 +616,7 @@ void main() {
     test(
       'UpgradeCatalog includes verified Hero Pets with max levels and unlocks',
       () {
-        final lassi = UpgradeCatalog.find(
-          'L.A.S.S.I',
-          UpgradeCategory.homeBuilder,
-        );
+        final lassi = UpgradeCatalog.find('L.A.S.S.I', UpgradeCategory.homePetHouse);
         expect(lassi, isNotNull);
         expect(lassi!.type, 'Hero Pet');
         expect(lassi.minTownHall, 14);
@@ -623,7 +624,7 @@ void main() {
 
         final spiritFox = UpgradeCatalog.find(
           'Spirit Fox',
-          UpgradeCategory.homeBuilder,
+          UpgradeCategory.homePetHouse,
         );
         expect(spiritFox, isNotNull);
         expect(spiritFox!.type, 'Hero Pet');
@@ -652,7 +653,7 @@ void main() {
       // Searching Hero Pets returns only pets
       final pets = UpgradeCatalog.search(
         query: '',
-        category: UpgradeCategory.homeBuilder,
+        category: UpgradeCategory.homePetHouse,
         itemType: LevelItemType.heroPets,
       );
       expect(pets, isNotEmpty);

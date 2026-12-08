@@ -68,7 +68,7 @@ void main() {
       final lassi = CocDataIdCatalog.lookup(73000000);
       expect(lassi, isNotNull);
       expect(lassi!.name, 'L.A.S.S.I');
-      expect(lassi.category, UpgradeCategory.homeBuilder);
+      expect(lassi.category, UpgradeCategory.homePetHouse);
       expect(lassi.itemType, LevelItemType.heroPets);
     });
 

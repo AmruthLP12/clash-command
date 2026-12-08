@@ -25,7 +25,7 @@ Clash Command is an Android-first, offline-first Flutter application designed to
 - **Relative Completion Dates**: Live countdowns and friendly completion targets (`Today, 8:45 PM`, `Tomorrow, 10:30 AM`, or localized calendar dates for later days).
 - **Navigation Hierarchy**: Distinct Back navigation and dedicated Home action returning to the active village Dashboard, backed by Android system back `PopScope` integration.
 - **Strict Profile Scoping**: All internal tabs (Dashboard, Planner, Levels, Settings) are strictly scoped to the active profile chosen at startup.
-- **Four Upgrade Categories & Facilities**: Dedicated tracking for **Home Village — Builder**, **Home Village — Laboratory**, **Builder Base — Builder**, and **Builder Base — Star Laboratory**.
+- **Five Upgrade Categories & Facilities**: Dedicated tracking for **Home Village — Builder**, **Home Village — Laboratory**, **Home Village — Pet House**, **Builder Base — Builder**, and **Builder Base — Star Laboratory**.
 - **Upgrade Name Autocomplete & Local Catalogue**: Built-in, verified catalogue of buildings, troops, heroes, spells, and defenses with instant case-insensitive search and level suggestions. Fully customizable with local user suggestion persistence.
 - **Optional From Level & To Level Tracking**: Track upgrade progressions clearly (e.g. `Archer Tower · Lv. 18 → 19`) with intelligent auto-suggestion and level validation.
 - **Upgrade Tracking & Timing**: Accurate countdown timers computed from absolute UTC timestamps with live second-by-second countdown when under 5 minutes remain. Supports custom remaining durations and builder slot assignment.
@@ -67,7 +67,7 @@ Clash Command is an Android-first, offline-first Flutter application designed to
 ├── test/                    # Unit, DAO, service, and widget test suite
 ├── CHANGELOG.md             # Version history adhering to Keep a Changelog
 ├── Makefile                 # Convenient build and run targets
-└── pubspec.yaml             # Dependencies and app metadata (v0.13.1+6)
+└── pubspec.yaml             # Dependencies and app metadata (v0.14.0+8)
 ```
 
 ---

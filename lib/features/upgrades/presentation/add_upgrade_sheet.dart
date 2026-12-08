@@ -622,6 +622,15 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
               onTap: () => _onCategoryChanged(UpgradeCategory.homeLab),
             ),
           ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: _CategoryChoiceChip(
+              icon: Icons.pets_outlined,
+              label: 'Pet House',
+              selected: _category == UpgradeCategory.homePetHouse,
+              onTap: () => _onCategoryChanged(UpgradeCategory.homePetHouse),
+            ),
+          ),
         ],
       );
     } else {

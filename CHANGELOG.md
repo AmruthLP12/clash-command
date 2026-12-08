@@ -4,6 +4,20 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.0] - 2026-12-08
+
+### Added
+- **Pet House queue**: pets (Unicorn, L.A.S.S.I, …) now have their own **Pet House** category on the Dashboard, in the Add upgrade / Planner / Levels pickers, and in imports, instead of using a builder or the Laboratory. Heroes still use the builder queue.
+
+### Changed
+- Reverts the 0.13.2 change that put pets under Laboratory.
+
+## [0.13.2] - 2026-12-08
+
+### Fixed
+- Upgrade cards no longer cut off the finish time ("Finishes Tomorrow, 07:5…"); the time now wraps and the column is wider.
+- Hero pets (Unicorn, L.A.S.S.I, …) are no longer counted against your builders; pet upgrades now appear under **Laboratory** and pets are listed with the Laboratory item types.
+
 ## [0.13.1] - 2026-12-08
 
 ### Fixed

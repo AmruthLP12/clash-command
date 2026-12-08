@@ -3,6 +3,7 @@
 /// Supports the 4 distinct facilities/village scopes:
 /// 1. Home Village — Builder
 /// 2. Home Village — Laboratory
+/// 2b. Home Village — Pet House
 /// 3. Builder Base — Builder
 /// 4. Builder Base — Star Laboratory
 ///
@@ -12,6 +13,7 @@ enum UpgradeCategory {
   // Primary categories
   homeBuilder,
   homeLab,
+  homePetHouse,
   builderBaseBuilder,
   builderBaseStarLab,
 
@@ -30,6 +32,7 @@ enum UpgradeCategory {
   static const List<UpgradeCategory> primaryCategories = [
     UpgradeCategory.homeBuilder,
     UpgradeCategory.homeLab,
+    UpgradeCategory.homePetHouse,
     UpgradeCategory.builderBaseBuilder,
     UpgradeCategory.builderBaseStarLab,
   ];
@@ -40,6 +43,8 @@ enum UpgradeCategory {
         return 'Home Village — Builder';
       case UpgradeCategory.homeLab:
         return 'Home Village — Laboratory';
+      case UpgradeCategory.homePetHouse:
+        return 'Home Village — Pet House';
       case UpgradeCategory.builderBaseBuilder:
         return 'Builder Base — Builder';
       case UpgradeCategory.builderBaseStarLab:
@@ -80,6 +85,9 @@ enum UpgradeCategory {
       case UpgradeCategory.troop:
       case UpgradeCategory.spell:
         return 'Home Lab';
+      case UpgradeCategory.homePetHouse:
+      case UpgradeCategory.pet:
+        return 'Pet House';
       case UpgradeCategory.builderBaseBuilder:
         return 'BB Builder';
       case UpgradeCategory.builderBaseStarLab:
@@ -96,9 +104,12 @@ enum UpgradeCategory {
       case UpgradeCategory.building:
       case UpgradeCategory.hero:
       case UpgradeCategory.defense:
-      case UpgradeCategory.pet:
       case UpgradeCategory.equipment:
         return UpgradeCategory.homeBuilder;
+
+      case UpgradeCategory.homePetHouse:
+      case UpgradeCategory.pet:
+        return UpgradeCategory.homePetHouse;
 
       case UpgradeCategory.homeLab:
       case UpgradeCategory.laboratory:

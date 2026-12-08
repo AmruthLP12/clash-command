@@ -132,6 +132,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 _selectedCategory = UpgradeCategory.homeLab;
               } else if (activeUpgrades.any(
                 (u) =>
+                    u.category.primaryCategory == UpgradeCategory.homePetHouse,
+              )) {
+                _selectedRealm = VillageRealm.homeVillage;
+                _selectedCategory = UpgradeCategory.homePetHouse;
+              } else if (activeUpgrades.any(
+                (u) =>
                     u.category.primaryCategory ==
                     UpgradeCategory.builderBaseBuilder,
               )) {
@@ -478,6 +484,11 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> {
         final homeLabCount = upgrades
             .where((u) => u.category.primaryCategory == UpgradeCategory.homeLab)
             .length;
+        final petHouseCount = upgrades
+            .where(
+              (u) => u.category.primaryCategory == UpgradeCategory.homePetHouse,
+            )
+            .length;
         final bbBuilderCount = upgrades
             .where(
               (u) =>
@@ -545,6 +556,7 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> {
                   selectedCategory: activeCategory,
                   homeBuilderCount: homeBuilderCount,
                   homeLabCount: homeLabCount,
+                  petHouseCount: petHouseCount,
                   bbBuilderCount: bbBuilderCount,
                   bbStarLabCount: bbStarLabCount,
                   availableHomeBuilders: availableHomeBuilders,
@@ -676,6 +688,7 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> {
     required UpgradeCategory selectedCategory,
     required int homeBuilderCount,
     required int homeLabCount,
+    required int petHouseCount,
     required int bbBuilderCount,
     required int bbStarLabCount,
     required int availableHomeBuilders,
@@ -702,6 +715,16 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> {
               badgeText: '$homeLabCount active',
               selected: selectedCategory == UpgradeCategory.homeLab,
               onTap: () => onCategorySelected(UpgradeCategory.homeLab),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _DashboardCategoryCard(
+              label: 'Pet House',
+              icon: Icons.pets_outlined,
+              badgeText: '$petHouseCount active',
+              selected: selectedCategory == UpgradeCategory.homePetHouse,
+              onTap: () => onCategorySelected(UpgradeCategory.homePetHouse),
             ),
           ),
         ],

@@ -32,9 +32,9 @@ void main() {
 
   group('2. Four Required Upgrade Categories and Suggestion Isolation', () {
     test(
-      'provides all 4 distinct primary categories with proper terminology',
+      'provides all 5 distinct primary categories with proper terminology',
       () {
-        expect(UpgradeCategory.primaryCategories.length, 4);
+        expect(UpgradeCategory.primaryCategories.length, 5);
         expect(
           UpgradeCategory.homeBuilder.displayName,
           'Home Village — Builder',
@@ -42,6 +42,10 @@ void main() {
         expect(
           UpgradeCategory.homeLab.displayName,
           'Home Village — Laboratory',
+        );
+        expect(
+          UpgradeCategory.homePetHouse.displayName,
+          'Home Village — Pet House',
         );
         expect(
           UpgradeCategory.builderBaseBuilder.displayName,
