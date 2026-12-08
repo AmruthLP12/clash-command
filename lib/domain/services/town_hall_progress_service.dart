@@ -59,7 +59,7 @@ class TownHallProgressService {
   ) => _compute(
     townHall,
     levels,
-    const {UpgradeCategory.homeBuilder},
+    const {UpgradeCategory.homeBuilder, UpgradeCategory.homeLab},
     TownHallLimits.itemsAt,
     TownHallLimits.of,
     TownHallLimits.typeOf,

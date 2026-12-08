@@ -16,7 +16,10 @@ void main() {
 
   test('table overall max matches catalogue max for home items', () {
     for (final item in UpgradeCatalog.builtInItems) {
-      if (item.category != UpgradeCategory.homeBuilder) continue;
+      if (item.category != UpgradeCategory.homeBuilder &&
+          item.category != UpgradeCategory.homeLab) {
+        continue;
+      }
       final max = TownHallLimits.overallMaxLevel(item.name);
       if (max == null) continue;
       expect(item.maxLevel, max, reason: item.name);

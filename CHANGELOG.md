@@ -4,6 +4,15 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-08
+
+### Added
+- **Home Village troops, spells, siege machines and hero pets in the Pending screen**: each is checked against the max level for your Town Hall (unlock Town Hall included).
+- New catalogue items: Meteor Golem, Furnace, Ruin Witch, Totem Spell, Ice Block Spell, Angry Spell, Troop Launcher, Sky Wagon, Sneezy, Greedy Raven.
+
+### Changed
+- Max levels of ~55 troops, spells, siege machines and pets refreshed to Town Hall 18 values (e.g. Barbarian 13, Healing Spell 12, Diggy 15).
+
 ## [0.12.0] - 2026-12-08
 
 ### Added

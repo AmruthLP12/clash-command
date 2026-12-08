@@ -76,4 +76,27 @@ void main() {
     // Electrofire Wizard is not available before BH10.
     expect(p.items.any((i) => i.name == 'Electrofire Wizard'), false);
   });
+
+  test('home troops, spells and siege use the Town Hall cap', () {
+    final barb = VillageItemLevel(
+      id: 'b',
+      villageId: 'v',
+      category: UpgradeCategory.homeLab,
+      itemName: 'Barbarian',
+      currentLevel: 11,
+      updatedAtUtc: t,
+    );
+    final p = TownHallProgressService.compute(18, [barb]);
+    final b = p.items.firstWhere((i) => i.name == 'Barbarian');
+    expect(b.maxLevel, 13);
+    expect(b.levelsToGo, 2);
+    expect(p.items.any((i) => i.name == 'Sky Wagon'), true);
+    expect(
+      TownHallProgressService.compute(
+        10,
+        [],
+      ).items.any((i) => i.name == 'Sky Wagon'),
+      false,
+    );
+  });
 }

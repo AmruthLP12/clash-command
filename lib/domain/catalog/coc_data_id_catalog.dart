@@ -383,7 +383,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 12,
+      maxLevel: 13,
     ),
     4000001: const CocItemMapping(
       dataId: 4000001,
@@ -391,7 +391,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 12,
+      maxLevel: 14,
     ),
     4000002: const CocItemMapping(
       dataId: 4000002,
@@ -407,7 +407,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 12,
+      maxLevel: 14,
     ),
     4000004: const CocItemMapping(
       dataId: 4000004,
@@ -415,7 +415,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 12,
+      maxLevel: 14,
     ),
     4000005: const CocItemMapping(
       dataId: 4000005,
@@ -423,7 +423,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 11,
+      maxLevel: 13,
     ),
     4000006: const CocItemMapping(
       dataId: 4000006,
@@ -431,7 +431,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 12,
+      maxLevel: 14,
     ),
     4000007: const CocItemMapping(
       dataId: 4000007,
@@ -439,7 +439,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 9,
+      maxLevel: 11,
     ),
     4000008: const CocItemMapping(
       dataId: 4000008,
@@ -447,7 +447,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 11,
+      maxLevel: 13,
     ),
     4000009: const CocItemMapping(
       dataId: 4000009,
@@ -455,7 +455,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 11,
+      maxLevel: 13,
     ),
     4000010: const CocItemMapping(
       dataId: 4000010,
@@ -463,7 +463,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 12,
+      maxLevel: 14,
     ),
     4000011: const CocItemMapping(
       dataId: 4000011,
@@ -471,7 +471,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 13,
+      maxLevel: 15,
     ),
     4000012: const CocItemMapping(
       dataId: 4000012,
@@ -479,7 +479,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 11,
+      maxLevel: 12,
     ),
     4000013: const CocItemMapping(
       dataId: 4000013,
@@ -487,7 +487,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 13,
+      maxLevel: 15,
     ),
     4000014: const CocItemMapping(
       dataId: 4000014,
@@ -495,7 +495,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 7,
+      maxLevel: 8,
     ),
     4000015: const CocItemMapping(
       dataId: 4000015,
@@ -503,7 +503,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 7,
+      maxLevel: 8,
     ),
     4000016: const CocItemMapping(
       dataId: 4000016,
@@ -511,7 +511,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 8,
+      maxLevel: 10,
     ),
     4000017: const CocItemMapping(
       dataId: 4000017,
@@ -519,7 +519,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 10,
+      maxLevel: 12,
     ),
     4000018: const CocItemMapping(
       dataId: 4000018,
@@ -527,7 +527,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 10,
+      maxLevel: 12,
     ),
     4000021: const CocItemMapping(
       dataId: 4000021,
@@ -535,7 +535,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 7,
+      maxLevel: 9,
     ),
     4000022: const CocItemMapping(
       dataId: 4000022,
@@ -543,7 +543,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 6,
+      maxLevel: 8,
     ),
     4000023: const CocItemMapping(
       dataId: 4000023,
@@ -551,7 +551,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 8,
+      maxLevel: 9,
     ),
     4000024: const CocItemMapping(
       dataId: 4000024,
@@ -559,7 +559,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 3,
+      maxLevel: 4,
     ),
     4000025: const CocItemMapping(
       dataId: 4000025,
@@ -567,7 +567,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 6,
     ),
     4000026: const CocItemMapping(
       dataId: 4000026,
@@ -575,7 +575,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 5,
     ),
     4000027: const CocItemMapping(
       dataId: 4000027,
@@ -583,7 +583,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 3,
+      maxLevel: 4,
     ),
     4000028: const CocItemMapping(
       dataId: 4000028,
@@ -599,7 +599,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.troops,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 6,
     ),
 
     // -------------------------------------------------------------------------
@@ -611,7 +611,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.siegeMachines,
       realm: VillageRealm.homeVillage,
-      maxLevel: 5,
+      maxLevel: 6,
     ),
     4000052: const CocItemMapping(
       dataId: 4000052,
@@ -619,7 +619,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.siegeMachines,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 6,
     ),
     4000053: const CocItemMapping(
       dataId: 4000053,
@@ -627,7 +627,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.siegeMachines,
       realm: VillageRealm.homeVillage,
-      maxLevel: 5,
+      maxLevel: 6,
     ),
     4000054: const CocItemMapping(
       dataId: 4000054,
@@ -635,7 +635,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.siegeMachines,
       realm: VillageRealm.homeVillage,
-      maxLevel: 5,
+      maxLevel: 6,
     ),
     4000055: const CocItemMapping(
       dataId: 4000055,
@@ -643,7 +643,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.siegeMachines,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 6,
     ),
     4000056: const CocItemMapping(
       dataId: 4000056,
@@ -651,7 +651,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.siegeMachines,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 5,
     ),
     4000057: const CocItemMapping(
       dataId: 4000057,
@@ -659,7 +659,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.siegeMachines,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 6,
     ),
 
     // -------------------------------------------------------------------------
@@ -671,7 +671,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 11,
+      maxLevel: 13,
     ),
     26000001: const CocItemMapping(
       dataId: 26000001,
@@ -679,7 +679,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 9,
+      maxLevel: 12,
     ),
     26000002: const CocItemMapping(
       dataId: 26000002,
@@ -687,7 +687,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 6,
+      maxLevel: 7,
     ),
     26000003: const CocItemMapping(
       dataId: 26000003,
@@ -703,7 +703,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 7,
+      maxLevel: 8,
     ),
     26000005: const CocItemMapping(
       dataId: 26000005,
@@ -711,7 +711,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 10,
+      maxLevel: 12,
     ),
     26000006: const CocItemMapping(
       dataId: 26000006,
@@ -719,7 +719,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 5,
+      maxLevel: 8,
     ),
     26000007: const CocItemMapping(
       dataId: 26000007,
@@ -727,7 +727,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 5,
+      maxLevel: 7,
     ),
     26000008: const CocItemMapping(
       dataId: 26000008,
@@ -735,7 +735,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 8,
+      maxLevel: 9,
     ),
     26000009: const CocItemMapping(
       dataId: 26000009,
@@ -751,7 +751,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 6,
+      maxLevel: 8,
     ),
     26000011: const CocItemMapping(
       dataId: 26000011,
@@ -767,7 +767,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 7,
     ),
     26000013: const CocItemMapping(
       dataId: 26000013,
@@ -775,7 +775,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 4,
+      maxLevel: 5,
     ),
     26000014: const CocItemMapping(
       dataId: 26000014,
@@ -783,7 +783,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeLab,
       itemType: LevelItemType.spells,
       realm: VillageRealm.homeVillage,
-      maxLevel: 3,
+      maxLevel: 5,
     ),
 
     // -------------------------------------------------------------------------
@@ -863,7 +863,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeBuilder,
       itemType: LevelItemType.heroPets,
       realm: VillageRealm.homeVillage,
-      maxLevel: 10,
+      maxLevel: 15,
     ),
     73000004: const CocItemMapping(
       dataId: 73000004,
@@ -871,7 +871,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeBuilder,
       itemType: LevelItemType.heroPets,
       realm: VillageRealm.homeVillage,
-      maxLevel: 10,
+      maxLevel: 15,
     ),
     73000005: const CocItemMapping(
       dataId: 73000005,
@@ -879,7 +879,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeBuilder,
       itemType: LevelItemType.heroPets,
       realm: VillageRealm.homeVillage,
-      maxLevel: 10,
+      maxLevel: 15,
     ),
     73000006: const CocItemMapping(
       dataId: 73000006,
@@ -887,7 +887,7 @@ class CocDataIdCatalog {
       category: UpgradeCategory.homeBuilder,
       itemType: LevelItemType.heroPets,
       realm: VillageRealm.homeVillage,
-      maxLevel: 10,
+      maxLevel: 15,
     ),
     73000007: const CocItemMapping(
       dataId: 73000007,
