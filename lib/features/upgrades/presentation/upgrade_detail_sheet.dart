@@ -7,7 +7,6 @@ import 'package:clash_command/app/providers.dart';
 import 'package:clash_command/app/theme/app_colors.dart';
 import 'package:clash_command/core/formatting/date_time_format.dart';
 import 'package:clash_command/core/formatting/duration_format.dart';
-import 'package:clash_command/core/ids/id_generator.dart';
 import 'package:clash_command/domain/models/history_event.dart';
 import 'package:clash_command/domain/models/upgrade.dart';
 import 'package:clash_command/domain/models/upgrade_status.dart';
@@ -429,36 +428,17 @@ class _UpgradeDetailSheetState extends ConsumerState<UpgradeDetailSheet> {
                         // If upgrade had a target level, update or record in village levels idempotently
                         final destLevel = upgrade.toLevel ?? upgrade.fromLevel;
                         if (destLevel != null) {
-                          final existing = await ref
+                          await ref
                               .read(villageItemLevelsDaoProvider)
-                              .findByItem(
-                                upgrade.villageId,
-                                upgrade.category,
-                                upgrade.name,
+                              .applyUpgradeCompletion(
+                                villageId: upgrade.villageId,
+                                category: upgrade.category,
+                                itemName: upgrade.name,
+                                fromLevel: upgrade.toLevel == null
+                                    ? null
+                                    : upgrade.fromLevel,
+                                toLevel: destLevel,
                               );
-                          if (existing == null) {
-                            await ref
-                                .read(villageItemLevelsDaoProvider)
-                                .upsert(
-                                  VillageItemLevel(
-                                    id: const IdGenerator().newId(),
-                                    villageId: upgrade.villageId,
-                                    category: upgrade.category,
-                                    itemName: upgrade.name,
-                                    currentLevel: destLevel,
-                                    updatedAtUtc: DateTime.now().toUtc(),
-                                  ),
-                                );
-                          } else if (existing.currentLevel < destLevel) {
-                            await ref
-                                .read(villageItemLevelsDaoProvider)
-                                .upsert(
-                                  existing.copyWith(
-                                    currentLevel: destLevel,
-                                    updatedAtUtc: DateTime.now().toUtc(),
-                                  ),
-                                );
-                          }
                         }
                       },
                       icon: const Icon(Icons.check, size: 18),
@@ -776,16 +756,46 @@ class _VillageLevelCardState extends ConsumerState<_VillageLevelCard> {
     final destLevel = widget.upgrade.toLevel ?? widget.upgrade.fromLevel;
     if (destLevel == null) return const SizedBox.shrink();
 
-    return FutureBuilder<VillageItemLevel?>(
+    return FutureBuilder<List<VillageItemLevel>>(
       future: ref
           .read(villageItemLevelsDaoProvider)
-          .findByItem(
+          .findAllByItem(
             widget.upgrade.villageId,
             widget.upgrade.category,
             widget.upgrade.name,
           ),
       builder: (context, snapshot) {
-        final record = snapshot.data;
+        final rows = snapshot.data ?? const <VillageItemLevel>[];
+        final fromLevel = widget.upgrade.toLevel == null
+            ? null
+            : widget.upgrade.fromLevel;
+        final fromRow = fromLevel == null
+            ? null
+            : rows.where((r) => r.currentLevel == fromLevel).firstOrNull;
+        final record =
+            fromRow ??
+            (rows.isEmpty
+                ? null
+                : rows.reduce(
+                    (a, b) => a.currentLevel >= b.currentLevel ? a : b,
+                  ));
+        Future<void> apply() async {
+          setState(() => _updating = true);
+          try {
+            await ref
+                .read(villageItemLevelsDaoProvider)
+                .applyUpgradeCompletion(
+                  villageId: widget.upgrade.villageId,
+                  category: widget.upgrade.category,
+                  itemName: widget.upgrade.name,
+                  fromLevel: fromLevel,
+                  toLevel: destLevel,
+                );
+            setState(() {});
+          } finally {
+            if (mounted) setState(() => _updating = false);
+          }
+        }
 
         return Container(
           width: double.infinity,
@@ -856,28 +866,7 @@ class _VillageLevelCardState extends ConsumerState<_VillageLevelCard> {
                           vertical: 6,
                         ),
                       ),
-                      onPressed: _updating
-                          ? null
-                          : () async {
-                              setState(() => _updating = true);
-                              try {
-                                await ref
-                                    .read(villageItemLevelsDaoProvider)
-                                    .upsert(
-                                      VillageItemLevel(
-                                        id: const IdGenerator().newId(),
-                                        villageId: widget.upgrade.villageId,
-                                        category: widget.upgrade.category,
-                                        itemName: widget.upgrade.name,
-                                        currentLevel: destLevel,
-                                        updatedAtUtc: DateTime.now().toUtc(),
-                                      ),
-                                    );
-                                setState(() {});
-                              } finally {
-                                if (mounted) setState(() => _updating = false);
-                              }
-                            },
+                      onPressed: _updating ? null : apply,
                       child: const Text(
                         'Record Lv.',
                         style: TextStyle(fontSize: 11),
@@ -885,12 +874,12 @@ class _VillageLevelCardState extends ConsumerState<_VillageLevelCard> {
                     ),
                   ],
                 ),
-              ] else if (record.currentLevel < destLevel) ...[
+              ] else if (fromRow != null) ...[
                 Row(
                   children: [
                     Expanded(
                       child: Text(
-                        'Update tracker from Lv. ${record.currentLevel} → Lv. $destLevel?',
+                        'Move one ${widget.upgrade.name} from Lv. ${record.currentLevel} → Lv. $destLevel in tracker?',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textSecondary,
@@ -908,26 +897,9 @@ class _VillageLevelCardState extends ConsumerState<_VillageLevelCard> {
                           vertical: 6,
                         ),
                       ),
-                      onPressed: _updating
-                          ? null
-                          : () async {
-                              setState(() => _updating = true);
-                              try {
-                                await ref
-                                    .read(villageItemLevelsDaoProvider)
-                                    .upsert(
-                                      record.copyWith(
-                                        currentLevel: destLevel,
-                                        updatedAtUtc: DateTime.now().toUtc(),
-                                      ),
-                                    );
-                                setState(() {});
-                              } finally {
-                                if (mounted) setState(() => _updating = false);
-                              }
-                            },
+                      onPressed: _updating ? null : apply,
                       child: Text(
-                        'Update to Lv. $destLevel',
+                        'Move to Lv. $destLevel',
                         style: const TextStyle(fontSize: 11),
                       ),
                     ),

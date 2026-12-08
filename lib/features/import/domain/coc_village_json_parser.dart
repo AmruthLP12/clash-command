@@ -224,6 +224,14 @@ class CocVillageJsonParser {
 
     final mapping = CocDataIdCatalog.lookup(dataId, section: sectionKey);
 
+    // A timer that already ran out means the upgrade finished after the
+    // snapshot, so the item is one level higher than `lvl` says.
+    final timerExpired =
+        timer != null &&
+        timer > 0 &&
+        !snapshotDateTimeUtc.add(Duration(seconds: timer)).isAfter(now);
+    final trackedLevel = (level != null && timerExpired) ? level + 1 : level;
+
     if (mapping == null) {
       // Unmapped item ID preserved for user review in import preview
       unmappedItems.add(
@@ -240,15 +248,15 @@ class CocVillageJsonParser {
     }
 
     // Detect Town Hall and Builder Hall levels
-    if (mapping.name == 'Town Hall' && level != null) {
-      onTownHallDetected(level);
-    } else if (mapping.name == 'Builder Hall' && level != null) {
-      onBuilderHallDetected(level);
+    if (mapping.name == 'Town Hall' && trackedLevel != null) {
+      onTownHallDetected(trackedLevel);
+    } else if (mapping.name == 'Builder Hall' && trackedLevel != null) {
+      onBuilderHallDetected(trackedLevel);
     }
 
     // If item has a level, record or aggregate its quantity
-    if (level != null && level > 0) {
-      final key = '${mapping.category.name}__${mapping.name}__$level';
+    if (trackedLevel != null && trackedLevel > 0) {
+      final key = '${mapping.category.name}__${mapping.name}__$trackedLevel';
       final targetMap = mapping.realm == VillageRealm.builderBase
           ? builderLevelsMap
           : homeLevelsMap;
@@ -260,7 +268,7 @@ class CocVillageJsonParser {
           name: mapping.name,
           category: mapping.category,
           itemType: mapping.itemType,
-          level: level,
+          level: trackedLevel,
           quantity: existing.quantity + quantity,
           realm: mapping.realm,
           maxLevel: mapping.maxLevel,
@@ -271,7 +279,7 @@ class CocVillageJsonParser {
           name: mapping.name,
           category: mapping.category,
           itemType: mapping.itemType,
-          level: level,
+          level: trackedLevel,
           quantity: quantity,
           realm: mapping.realm,
           maxLevel: mapping.maxLevel,
@@ -294,10 +302,7 @@ class CocVillageJsonParser {
             .difference(now)
             .inSeconds;
         final fromLevel = level ?? 1;
-        final toLevel =
-            (mapping.maxLevel != null && fromLevel < mapping.maxLevel!)
-            ? fromLevel + 1
-            : fromLevel + 1;
+        final toLevel = fromLevel + 1;
 
         activeUpgrades.add(
           ParsedActiveUpgrade(

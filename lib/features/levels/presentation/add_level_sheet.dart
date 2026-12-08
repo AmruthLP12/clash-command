@@ -40,6 +40,7 @@ class _AddLevelSheetState extends ConsumerState<AddLevelSheet> {
   late final FocusNode _nameFocusNode;
   late final TextEditingController _levelController;
   late final FocusNode _levelFocusNode;
+  late final TextEditingController _quantityController;
 
   late String _selectedVillageId;
   late VillageRealm _realm;
@@ -58,6 +59,7 @@ class _AddLevelSheetState extends ConsumerState<AddLevelSheet> {
       text: it != null ? '${it.currentLevel}' : '1',
     );
     _levelFocusNode = FocusNode();
+    _quantityController = TextEditingController(text: '${it?.quantity ?? 1}');
 
     _category =
         it?.category.primaryCategory ??
@@ -85,6 +87,7 @@ class _AddLevelSheetState extends ConsumerState<AddLevelSheet> {
     _nameFocusNode.dispose();
     _levelController.dispose();
     _levelFocusNode.dispose();
+    _quantityController.dispose();
     super.dispose();
   }
 
@@ -159,46 +162,35 @@ class _AddLevelSheetState extends ConsumerState<AddLevelSheet> {
       final level = int.parse(_levelController.text.trim());
       final now = DateTime.now().toUtc();
 
-      // Check if an existing record with this name and category in the target village exists
-      final existing = await ref
-          .read(villageItemLevelsDaoProvider)
-          .findByItem(_selectedVillageId, _category, name);
+      final quantity = int.parse(_quantityController.text.trim());
+      final dao = ref.read(villageItemLevelsDaoProvider);
 
       if (widget.isEditing) {
-        if (existing != null && existing.id != widget.item!.id) {
-          // Merge safely: update the matching entry with the new level and delete old record
-          final merged = existing.copyWith(
-            currentLevel: level,
-            itemType: _itemType,
-            updatedAtUtc: now,
-          );
-          await ref.read(villageItemLevelsDaoProvider).upsert(merged);
-          await ref
-              .read(villageItemLevelsDaoProvider)
-              .deleteItem(widget.item!.id);
-        } else {
-          final updated = widget.item!.copyWith(
+        await dao.saveEdited(
+          widget.item!.copyWith(
             villageId: _selectedVillageId,
             category: _category,
             itemType: _itemType,
             itemName: name,
             currentLevel: level,
+            quantity: quantity,
             updatedAtUtc: now,
-          );
-          await ref.read(villageItemLevelsDaoProvider).upsert(updated);
-        }
+          ),
+        );
         ref.read(audioServiceProvider).playConfirm();
       } else {
-        final record = VillageItemLevel(
-          id: existing?.id ?? const IdGenerator().newId(),
-          villageId: _selectedVillageId,
-          category: _category,
-          itemType: _itemType,
-          itemName: name,
-          currentLevel: level,
-          updatedAtUtc: now,
+        await dao.addToLevel(
+          VillageItemLevel(
+            id: const IdGenerator().newId(),
+            villageId: _selectedVillageId,
+            category: _category,
+            itemType: _itemType,
+            itemName: name,
+            currentLevel: level,
+            quantity: quantity,
+            updatedAtUtc: now,
+          ),
         );
-        await ref.read(villageItemLevelsDaoProvider).upsert(record);
         ref.read(audioServiceProvider).playItemAdd();
       }
 
@@ -506,6 +498,21 @@ class _AddLevelSheetState extends ConsumerState<AddLevelSheet> {
                         },
                       ),
                     ],
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _quantityController,
+                    decoration: const InputDecoration(
+                      labelText: 'How many at this level *',
+                      hintText: 'e.g. 5 Archer Towers, 200 Walls',
+                      prefixIcon: Icon(Icons.copy_all_outlined, size: 20),
+                    ),
+                    keyboardType: TextInputType.number,
+                    validator: (v) {
+                      final n = int.tryParse((v ?? '').trim());
+                      if (n == null || n < 1) return 'Positive integer';
+                      return null;
+                    },
                   ),
                   const SizedBox(height: 20),
 

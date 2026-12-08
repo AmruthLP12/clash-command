@@ -115,39 +115,42 @@ class CocVillageImportService {
           ...preview.builderLevels,
         ];
 
-        for (final item in allParsedLevels) {
-          final record = VillageItemLevel(
-            id: const IdGenerator().newId(),
-            villageId: village.id,
-            category: item.category,
-            itemName: item.name,
-            currentLevel: item.level,
-            quantity: item.quantity,
-            dataId: item.dataId,
-            itemType: item.itemType,
-            updatedAtUtc: now,
-          );
-          await levelsDao.upsert(record);
-        }
+        final records = [
+          for (final item in allParsedLevels)
+            VillageItemLevel(
+              id: const IdGenerator().newId(),
+              villageId: village.id,
+              category: item.category,
+              itemName: item.name,
+              currentLevel: item.level,
+              quantity: item.quantity,
+              dataId: item.dataId,
+              itemType: item.itemType,
+              updatedAtUtc: now,
+            ),
+        ];
+        // Drops stale rows of every imported item so levels/counts never double up.
+        await levelsDao.replaceItems(village.id, records);
 
         // 3. Handle Active Upgrades
         if (mode == 'replace') {
           await upgradesDao.deleteActiveForVillage(village.id);
         }
 
-        final existingActives = await upgradesDao.getActiveForVillage(
-          village.id,
-        );
+        // Pool of already-tracked timers; each one can match only one imported
+        // timer, so two identical buildings upgrading together both import.
+        final pool = [...await upgradesDao.getActiveForVillage(village.id)];
 
         for (final up in preview.activeUpgrades) {
-          // Prevent duplicate active upgrades for the same category and item
-          final isDuplicate = existingActives.any(
+          final dupIndex = pool.indexWhere(
             (e) =>
                 e.category == up.category &&
-                e.name.toLowerCase() == up.name.toLowerCase(),
+                e.name.toLowerCase() == up.name.toLowerCase() &&
+                e.fromLevel == up.fromLevel,
           );
 
-          if (isDuplicate) {
+          if (dupIndex >= 0) {
+            pool.removeAt(dupIndex);
             skippedUpgrades++;
             continue;
           }
