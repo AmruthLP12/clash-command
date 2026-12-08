@@ -1265,7 +1265,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 ),
                                 SizedBox(height: 4),
                                 Text(
-                                  'Version 1.0.5 (Build 6) • Offline-first Clash of Clans tracker',
+                                  'Version 0.9.0 (Build 1) • Offline-first Clash of Clans tracker',
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: AppColors.textMuted,

@@ -21,7 +21,7 @@ Clash Command follows [Semantic Versioning 2.0.0](https://semver.org/) combined 
 MAJOR.MINOR.PATCH+BUILD
 ```
 
-Example: `1.0.4+5`
+Example: `0.9.0+1`
 - **`MAJOR` (`1`)**: Incremented when incompatible changes are introduced (e.g., breaking database schema migrations that cannot be auto-migrated).
 - **`MINOR` (`0` -> `1`)**: Incremented when new user-facing functionality or screens are added backwards-compatibly (e.g., dedicated Settings screen, Activity History log, full village editing).
 - **`PATCH` (`4`)**: Incremented for backwards-compatible bug fixes, UI polish, branding refinements, or performance optimizations.
@@ -31,10 +31,10 @@ Example: `1.0.4+5`
 
 1. **`pubspec.yaml`**: Primary source of truth.
    ```yaml
-   version: 1.0.4+5
+   version: 0.9.0+1
    ```
 2. **`android/app/build.gradle.kts`**: Automatically reads `versionCode` and `versionName` from Flutter tooling based on `pubspec.yaml`.
-3. **`lib/features/settings/presentation/settings_screen.dart`**: In-app About section exposes the current version string (`Version 1.0.2 (Build 3)`) alongside the app logo.
+3. **`lib/features/settings/presentation/settings_screen.dart`**: In-app About section exposes the current version string (`Version 0.9.0 (Build 1)`) alongside the app logo.
 
 ---
 

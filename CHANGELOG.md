@@ -4,7 +4,7 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.9] - 2026-11-01
+## [0.9.0] - 2026-11-01
 
 ### Added
 - **Clash of Clans Village JSON Import (100% Offline)**:
@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added dedicated `DATA MANAGEMENT` section in Settings with Import Village Data, Create Backup, Restore Backup, and Previous Imports.
   - Added quick import action button and empty-state action on `VillageProfilesScreen`.
 
-## [1.0.8] - 2026-10-31
+## [0.8.0] - 2026-10-31
 
 ### Added
 - **Profile Card Editing & Bottom-Right FAB**:
@@ -57,7 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Constrained audio playback strictly to meaningful actions: opening a profile (`playVillageSwitch`), starting an upgrade (`playUpgradeStart`), adding a plan (`playItemAdd`), adding a level entry (`playItemAdd`), and saving a village (`playConfirm`).
   - Removed all sound effects from bottom navigation tab clicks, screen opening, Back/Home buttons, scrolling, and typing.
 
-## [1.0.7] - 2026-10-31
+## [0.7.0] - 2026-10-31
 
 ### Added
 - **Dynamic In-App Support QR Code**:
@@ -85,7 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Simplified External Links in App**:
   - Removed separate GitHub repository and GitHub profile tiles from in-app UI. Retained developer portfolio, Ko-fi, and PayPal donation links.
 
-## [1.0.6] - 2026-10-31
+## [0.6.0] - 2026-10-31
 
 ### Added
 - **Instant Staged App Startup**:
@@ -127,7 +127,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Planner — Simplified Single Resource Cost Entry**:
   - Streamlined resource entry to a single dropdown selector and amount input field, removing the redundant `+` chip UI while maintaining 100% backwards-compatibility with existing data.
 
-## [1.0.5] - 2026-10-24
+## [0.5.0] - 2026-10-24
 
 ### Added
 - **Levels Tab — Item Types & Subcategory Classification**:
@@ -172,7 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Secondary tabs (Planner, Levels, History, Settings) are deferred and instantiated only upon first navigation, eliminating initial launch latency and premature database queries.
   - Loaded tabs retain their widget trees, state, and scroll positions across tab switches without reloading or rebuilding.
 
-## [1.0.4] - 2026-10-24
+## [0.4.0] - 2026-10-24
 
 ### Added
 - **Dedicated Upgrade Planner (`PlannerScreen`)**:
@@ -201,7 +201,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Five-Destination Navigation Bar**:
   - Updated main navigation bar to seamlessly host Dashboard, Planner, Levels, History, and Settings.
 
-## [1.0.3] - 2026-10-24
+## [0.3.0] - 2026-10-24
 
 ### Changed & Improved
 - **Dashboard Screen UI/UX Hierarchy**:
@@ -224,7 +224,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Constrained autocomplete options menu height (`maxHeight: 180`) to prevent keyboard collision and layout overflow.
   - Made upgrade card text and timer columns responsive with text truncation and wrapping to eliminate horizontal overflows on narrow screens.
 
-## [1.0.2] - 2026-10-23
+## [0.2.0] - 2026-10-23
 
 ### Added
 - **Town Hall 18 & Extensible Level Architecture (`TownHallConstants`)**:
@@ -255,7 +255,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Incremented schema version to 3 with non-destructive `onUpgrade` step adding `from_level` and `to_level` nullable columns to `upgrades` and creating `custom_upgrade_suggestions`.
   - All existing village records, upgrade timers, and historical events remain fully intact.
 
-## [1.0.1] - 2026-10-22
+## [0.1.0] - 2026-10-22
 
 ### Added
 - **Native Android Home-Screen Widgets**:
