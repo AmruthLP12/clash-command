@@ -6,6 +6,10 @@
     <!-- Exact alarm scheduling permissions (Android 12+ / Android 14+) -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <!-- Lets the "Open Clash of Clans" button see/launch the game -->
+    <queries>
+        <package android:name="com.supercell.clashofclans"/>
+    </queries>
 
     <application
         android:label="Clash Command"

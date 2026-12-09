@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -194,6 +195,26 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   )
                 : const Text('Clash Command'),
             actions: [
+              IconButton(
+                tooltip: 'Open Clash of Clans',
+                icon: Icon(
+                  Icons.sports_esports_outlined,
+                  color: AppColors.accent,
+                ),
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  try {
+                    await const MethodChannel('clash_command/launcher')
+                        .invokeMethod('openGame');
+                  } catch (_) {
+                    messenger.showSnackBar(
+                      const SnackBar(
+                        content: Text('Could not open Clash of Clans.'),
+                      ),
+                    );
+                  }
+                },
+              ),
               if (selectedVillage != null)
                 PopupMenuButton<String>(
                   icon: Icon(
