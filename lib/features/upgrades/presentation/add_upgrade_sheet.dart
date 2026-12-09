@@ -57,6 +57,10 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
   Duration _initialRemaining = Duration.zero;
   bool _saving = false;
 
+  /// Level recorded in the Levels tracker for the typed name (lowest copy).
+  int? _trackedLevel;
+  bool _levelEdited = false;
+
   @override
   void initState() {
     super.initState();
@@ -71,6 +75,7 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
       text: destLevel != null ? '$destLevel' : '',
     );
     _levelFocusNode = FocusNode();
+    if (up == null) _nameController.addListener(_lookupTracked);
 
     _category =
         up?.category.primaryCategory ??
@@ -118,6 +123,7 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
 
   @override
   void dispose() {
+    _nameController.removeListener(_lookupTracked);
     _nameController.dispose();
     _nameFocusNode.dispose();
     _levelController.dispose();
@@ -139,6 +145,31 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
 
   bool get _durationValid => _duration > Duration.zero;
 
+  /// Fills "Upgrade to level" from the tracker's recorded level (editable).
+  Future<void> _lookupTracked() async {
+    final name = _nameController.text.trim();
+    if (name.isEmpty) {
+      if (_trackedLevel != null) setState(() => _trackedLevel = null);
+      return;
+    }
+    final rows = await ref
+        .read(villageItemLevelsDaoProvider)
+        .findAllByItem(widget.village.id, _category, name);
+    if (!mounted || name != _nameController.text.trim()) return;
+    int? lowest;
+    for (final r in rows) {
+      if (lowest == null || r.currentLevel < lowest) lowest = r.currentLevel;
+    }
+    setState(() {
+      _trackedLevel = lowest;
+      if (lowest != null && !_levelEdited) {
+        final max = UpgradeCatalog.find(name, _category)?.maxLevel;
+        final next = lowest + 1;
+        _levelController.text = '${max != null && next > max ? max : next}';
+      }
+    });
+  }
+
   void _onRealmChanged(VillageRealm realm) {
     if (_realm == realm) return;
     setState(() {
@@ -152,6 +183,7 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
   void _onCategoryChanged(UpgradeCategory cat) {
     if (_category == cat) return;
     setState(() => _category = cat);
+    if (!widget.isEditing) _lookupTracked();
   }
 
   void _onCatalogItemSelected(UpgradeCatalogItem item) {
@@ -223,6 +255,12 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
               duration: _duration,
               slotKey: slotKey,
               notes: notes,
+              fromLevel:
+                  (toLevel != null &&
+                      _trackedLevel != null &&
+                      toLevel > _trackedLevel!)
+                  ? _trackedLevel
+                  : null,
               toLevel: toLevel,
             );
         if (widget.plannerItemId != null) {
@@ -460,10 +498,14 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
                     controller: _levelController,
                     focusNode: _levelFocusNode,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
+                    onChanged: (_) => _levelEdited = true,
+                    decoration: InputDecoration(
                       labelText: 'Upgrade to level',
                       hintText: 'e.g. 68',
-                      prefixIcon: Icon(Icons.upgrade_outlined, size: 20),
+                      helperText: _trackedLevel == null
+                          ? null
+                          : 'Tracker has Lv. $_trackedLevel — change if needed',
+                      prefixIcon: const Icon(Icons.upgrade_outlined, size: 20),
                     ),
                     validator: (v) {
                       if (v == null || v.trim().isEmpty) return null;

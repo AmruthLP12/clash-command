@@ -10,7 +10,7 @@ class BackupManifest {
   });
 
   static const String currentAppName = 'Clash Command';
-  static const String currentAppVersion = '0.14.3';
+  static const String currentAppVersion = '0.14.4';
   static const int currentBackupFormatVersion = 1;
   static const int currentDatabaseSchemaVersion = 7;
 

@@ -4,6 +4,11 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.4] - 2026-12-09
+
+### Changed
+- **Track upgrade uses the recorded level**: when the name matches an item in the Levels tracker, "Upgrade to level" is pre-filled with its current level + 1 (and a hint shows the tracked level). You can still change it. Completing that upgrade then moves the matching unit up in the tracker.
+
 ## [0.14.3] - 2026-12-09
 
 ### Changed
