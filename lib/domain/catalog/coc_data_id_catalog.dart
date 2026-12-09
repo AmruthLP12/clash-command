@@ -986,11 +986,6 @@ class CocDataIdCatalog {
       maxLevel: 10,
     ),
     CocItemMapping.builder(
-      1000053,
-      'Battle Machine Altar',
-      LevelItemType.buildings,
-    ),
-    CocItemMapping.builder(
       1000054,
       'Air Bombs',
       LevelItemType.defences,
@@ -1030,11 +1025,6 @@ class CocDataIdCatalog {
     CocItemMapping.builder(
       1000078,
       'O.T.T.O\'s Outpost',
-      LevelItemType.buildings,
-    ),
-    CocItemMapping.builder(
-      1000080,
-      'Battle Copter Altar',
       LevelItemType.buildings,
     ),
     CocItemMapping.builder(

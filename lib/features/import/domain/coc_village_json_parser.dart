@@ -222,6 +222,9 @@ class CocVillageJsonParser {
     final quantity = (item['cnt'] as int?) ?? 1;
     final timer = item['timer'] as int?;
 
+    // Hero altars are the same thing as the hero, which is tracked on its own.
+    if (dataId == 1000053 || dataId == 1000080) return;
+
     final mapping = CocDataIdCatalog.lookup(dataId, section: sectionKey);
 
     // A timer that already ran out means the upgrade finished after the

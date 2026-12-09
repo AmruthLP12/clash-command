@@ -4,6 +4,14 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.2] - 2026-12-09
+
+### Fixed
+- **Builder Base heroes**: Battle Machine and Battle Copter were also tracked as a second "building" (their Altars). Altars are now ignored on import so each is tracked once, as a hero. Delete the old "Battle Machine Altar" / "Battle Copter Altar" building entries (or re-import) to clear existing ones.
+
+### Known
+- **Squad Barracks import**: its game data id could not be verified online, so it still shows as an unmapped item in the import preview. Send that id and it will be mapped.
+
 ## [0.14.1] - 2026-12-08
 
 ### Added
