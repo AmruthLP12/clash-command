@@ -4,6 +4,11 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.5] - 2026-12-09
+
+### Fixed
+- **Upgrade notifications never fired in release builds** (only the test notification worked): the release build's code shrinker stripped the type information the notification plugin needs to save scheduled alerts, so scheduling failed silently. Added keep rules (`android/app/proguard-rules.pro`). Install the new build, then open the app once so existing upgrades are re-scheduled.
+
 ## [0.14.4] - 2026-12-09
 
 ### Changed
