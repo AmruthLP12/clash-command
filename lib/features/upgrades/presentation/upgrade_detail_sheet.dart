@@ -425,21 +425,6 @@ class _UpgradeDetailSheetState extends ConsumerState<UpgradeDetailSheet> {
                             .read(upgradesNotifierProvider.notifier)
                             .completeUpgrade(upgrade);
 
-                        // If upgrade had a target level, update or record in village levels idempotently
-                        final destLevel = upgrade.toLevel ?? upgrade.fromLevel;
-                        if (destLevel != null) {
-                          await ref
-                              .read(villageItemLevelsDaoProvider)
-                              .applyUpgradeCompletion(
-                                villageId: upgrade.villageId,
-                                category: upgrade.category,
-                                itemName: upgrade.name,
-                                fromLevel: upgrade.toLevel == null
-                                    ? null
-                                    : upgrade.fromLevel,
-                                toLevel: destLevel,
-                              );
-                        }
                       },
                       icon: const Icon(Icons.check, size: 18),
                       label: const Text('Complete now'),

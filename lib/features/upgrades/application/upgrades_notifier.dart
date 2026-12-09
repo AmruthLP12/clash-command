@@ -149,6 +149,20 @@ class UpgradesNotifier extends AsyncNotifier<void> {
     if (result.isFailure) return;
 
     await ref.read(upgradesDaoProvider).upsert(result.value);
+
+    // Completing records the new level in the tracker (one unit moves up).
+    final destLevel = upgrade.toLevel ?? upgrade.fromLevel;
+    if (destLevel != null) {
+      await ref
+          .read(villageItemLevelsDaoProvider)
+          .applyUpgradeCompletion(
+            villageId: upgrade.villageId,
+            category: upgrade.category,
+            itemName: upgrade.name,
+            fromLevel: upgrade.toLevel == null ? null : upgrade.fromLevel,
+            toLevel: destLevel,
+          );
+    }
     await ref.read(notificationServiceProvider).cancelForUpgrade(upgrade.id);
     await ref.read(notificationReconcilerProvider).reconcile();
     await ref
