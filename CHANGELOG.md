@@ -4,6 +4,11 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.3] - 2026-12-10
+
+### Fixed
+- **Wrong "from" level on a new upgrade**: the sheet used the lowest tracked level, so with Gold Storages at 11 and 12, upgrading to Lv. 13 showed 11 → 13. The "from" level is now always the entered level minus one (13 → 12 → 13, 12 → 11 → 12).
+
 ## [0.15.2] - 2026-12-10
 
 ### Fixed

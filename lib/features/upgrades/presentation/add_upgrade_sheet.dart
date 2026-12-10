@@ -198,6 +198,10 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
     setState(() {});
   }
 
+  /// An upgrade to level N always starts from N - 1 (13 shows 12 → 13).
+  int? _fromFor(int? toLevel) =>
+      (toLevel != null && toLevel > 1) ? toLevel - 1 : null;
+
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (!_durationValid) {
@@ -255,12 +259,7 @@ class _AddUpgradeSheetState extends ConsumerState<AddUpgradeSheet> {
               duration: _duration,
               slotKey: slotKey,
               notes: notes,
-              fromLevel:
-                  (toLevel != null &&
-                      _trackedLevel != null &&
-                      toLevel > _trackedLevel!)
-                  ? _trackedLevel
-                  : null,
+              fromLevel: _fromFor(toLevel),
               toLevel: toLevel,
             );
         if (widget.plannerItemId != null) {
