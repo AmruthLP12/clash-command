@@ -2,7 +2,7 @@ name: clash_command
 description: "A personal offline-first Clash of Clans builder tracker."
 publish_to: "none"
 
-version: 0.15.0+15
+version: 0.15.1+16
 
 environment:
   sdk: ^3.13.4

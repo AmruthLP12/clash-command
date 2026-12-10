@@ -4,6 +4,11 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.1] - 2026-12-10
+
+### Fixed
+- **Duplicate notifications for one upgrade**: notification ids now use a stable hash (the old one is not guaranteed to be the same between app launches, which could leave stale alarms behind and fire twice), and identical alerts for the same minute are merged into one. If you still see two alerts for one building, you probably have two active upgrades for it — delete the extra one.
+
 ## [0.15.0] - 2026-12-09
 
 ### Added

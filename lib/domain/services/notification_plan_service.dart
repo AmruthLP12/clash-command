@@ -22,7 +22,13 @@ class NotificationPlanService {
   /// Derives the integer base ID for an upgrade from its UUID.
   /// Uses a stable hash to keep IDs consistent across launches.
   int _baseId(String upgradeId) {
-    return upgradeId.hashCode.abs() % (_maxNotificationId ~/ 3);
+    // FNV-1a: String.hashCode is not guaranteed stable across runs, and an ID
+    // that changes between launches leaves old alarms behind (duplicates).
+    var h = 0x811c9dc5;
+    for (final c in upgradeId.codeUnits) {
+      h = ((h ^ c) * 0x01000193) & 0x7fffffff;
+    }
+    return h % (_maxNotificationId ~/ 3);
   }
 
   /// Returns the notification ID for the completion notification.

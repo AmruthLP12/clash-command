@@ -84,6 +84,15 @@ class NotificationReconciler {
         allPlans.addAll(plans);
       }
 
+      // Two upgrades of the same item finishing in the same minute would show
+      // identical alerts; keep one of each.
+      final seen = <String>{};
+      allPlans.retainWhere(
+        (p) => seen.add(
+          '${p.title}|${p.body}|${p.scheduledAtUtc.millisecondsSinceEpoch ~/ 60000}',
+        ),
+      );
+
       await notificationService.reconcile(allPlans, allIds);
       developer.log(
         'Notification reconciliation complete',
