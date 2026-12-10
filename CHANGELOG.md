@@ -4,6 +4,11 @@ All notable changes to Clash Command are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.2] - 2026-12-10
+
+### Fixed
+- **Saving an upgrade kept spinning**: scheduling notifications and refreshing home-screen widgets now run in the background (with a 20 s limit) instead of blocking the save, so the sheet closes right after the upgrade is stored.
+
 ## [0.15.1] - 2026-12-10
 
 ### Fixed

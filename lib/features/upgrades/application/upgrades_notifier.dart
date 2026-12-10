@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:clash_command/app/providers.dart';
@@ -48,6 +50,29 @@ final allHistoryEventsProvider = StreamProvider<List<HistoryEvent>>((ref) {
 class UpgradesNotifier extends AsyncNotifier<void> {
   @override
   Future<void> build() async {}
+
+  /// Notification scheduling and widget refresh can be slow (or hang on some
+  /// devices), so they must never block saving an upgrade.
+  void _syncInBackground(String villageId) {
+    unawaited(() async {
+      await _reconcileQuietly();
+      try {
+        await ref
+            .read(homeWidgetSyncServiceProvider)
+            .syncWidgets(specificVillageId: villageId)
+            .timeout(const Duration(seconds: 20));
+      } catch (_) {}
+    }());
+  }
+
+  Future<void> _reconcileQuietly() async {
+    try {
+      await ref
+          .read(notificationReconcilerProvider)
+          .reconcile()
+          .timeout(const Duration(seconds: 20));
+    } catch (_) {}
+  }
 
   Future<String> startUpgrade({
     required String villageId,
@@ -110,10 +135,7 @@ class UpgradesNotifier extends AsyncNotifier<void> {
         );
 
     // Reconcile notifications and sync home widgets
-    await ref.read(notificationReconcilerProvider).reconcile();
-    await ref
-        .read(homeWidgetSyncServiceProvider)
-        .syncWidgets(specificVillageId: villageId);
+    _syncInBackground(villageId);
 
     return id;
   }
@@ -164,10 +186,7 @@ class UpgradesNotifier extends AsyncNotifier<void> {
           );
     }
     await ref.read(notificationServiceProvider).cancelForUpgrade(upgrade.id);
-    await ref.read(notificationReconcilerProvider).reconcile();
-    await ref
-        .read(homeWidgetSyncServiceProvider)
-        .syncWidgets(specificVillageId: upgrade.villageId);
+    _syncInBackground(upgrade.villageId);
 
     final village = await ref
         .read(villagesDaoProvider)
@@ -197,10 +216,7 @@ class UpgradesNotifier extends AsyncNotifier<void> {
 
     await ref.read(upgradesDaoProvider).upsert(result.value);
     await ref.read(notificationServiceProvider).cancelForUpgrade(upgrade.id);
-    await ref.read(notificationReconcilerProvider).reconcile();
-    await ref
-        .read(homeWidgetSyncServiceProvider)
-        .syncWidgets(specificVillageId: upgrade.villageId);
+    _syncInBackground(upgrade.villageId);
 
     final village = await ref
         .read(villagesDaoProvider)
@@ -238,10 +254,7 @@ class UpgradesNotifier extends AsyncNotifier<void> {
     await ref.read(upgradesDaoProvider).upsert(result.value);
 
     // Reconcile notifications and sync home widgets
-    await ref.read(notificationReconcilerProvider).reconcile();
-    await ref
-        .read(homeWidgetSyncServiceProvider)
-        .syncWidgets(specificVillageId: upgrade.villageId);
+    _syncInBackground(upgrade.villageId);
 
     final village = await ref
         .read(villagesDaoProvider)
@@ -279,10 +292,7 @@ class UpgradesNotifier extends AsyncNotifier<void> {
 
     // Reschedule notifications and sync home widgets
     await ref.read(notificationServiceProvider).cancelForUpgrade(upgrade.id);
-    await ref.read(notificationReconcilerProvider).reconcile();
-    await ref
-        .read(homeWidgetSyncServiceProvider)
-        .syncWidgets(specificVillageId: upgrade.villageId);
+    _syncInBackground(upgrade.villageId);
 
     final village = await ref
         .read(villagesDaoProvider)
@@ -356,10 +366,7 @@ class UpgradesNotifier extends AsyncNotifier<void> {
         .read(customUpgradeSuggestionsDaoProvider)
         .addSuggestion(updated.name, updated.category);
 
-    await ref.read(notificationReconcilerProvider).reconcile();
-    await ref
-        .read(homeWidgetSyncServiceProvider)
-        .syncWidgets(specificVillageId: upgrade.villageId);
+    _syncInBackground(upgrade.villageId);
 
     final village = await ref
         .read(villagesDaoProvider)
@@ -385,7 +392,7 @@ class UpgradesNotifier extends AsyncNotifier<void> {
     final upgrade = await ref.read(upgradesDaoProvider).findById(id);
     await ref.read(upgradesDaoProvider).deleteUpgrade(id);
     await ref.read(notificationServiceProvider).cancelForUpgrade(id);
-    await ref.read(notificationReconcilerProvider).reconcile();
+    unawaited(_reconcileQuietly());
 
     if (upgrade != null) {
       await ref
